@@ -1,48 +1,66 @@
-# Shop Price Search (Flask + SQLite)
+# Kiosk Price Finder (Static)
 
-A fast, modern product price search app for personal shop use.
+This is now a pure static website for GitHub Pages.
 
-## Features
+No Flask, no server database, no backend hosting.  
+All product data is read directly from `products.csv` in the browser.
 
-- Modern landing page UI
-- Real-time prefix search (`A` -> all A products, `AP` -> AP products)
-- Product list output (not chatbot UI)
-- SQLite database with fields:
-  - `product_name`
-  - `quantity`
-  - `unit` (`kg`, `gram`, `liter`, `ml`, `piece`)
-  - `price`
+## Files used by static site
 
-## Setup
+- `index.html`
+- `styles.css`
+- `app.js`
+- `products.csv`
 
-1. Install dependencies:
+## Data format
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+Use this header in `products.csv`:
 
-2. Create database and seed sample products:
-
-   ```bash
-   python init_db.py
-   ```
-
-3. Start app:
-
-   ```bash
-   python app.py
-   ```
-
-4. Open:
-
-   [http://127.0.0.1:5000](http://127.0.0.1:5000)
-
-## Add your own products
-
-Edit the `SEED_PRODUCTS` list in `init_db.py`, then run:
-
-```bash
-python init_db.py
+```csv
+product_name,quantity,unit,price,pfand
 ```
 
-This recreates the database file (`shop.db`) with your updated products.
+Example:
+
+```csv
+Becks dose,0.5,liter,1.95,0.25
+Bitburger fl,0.5,liter,1.32,0.08
+```
+
+The UI calculates total as `price + pfand`.
+
+## Local preview
+
+Because browsers block `fetch()` from `file://`, run a tiny local server:
+
+```bash
+python -m http.server 8000
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+## Push to GitHub
+
+Run in project folder:
+
+```bash
+git add .
+git commit -m "Create static kiosk price search site"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<repo-name>.git
+git push -u origin main
+```
+
+## Enable GitHub Pages
+
+1. Open your GitHub repo
+2. Go to **Settings -> Pages**
+3. Under **Build and deployment**
+   - **Source**: `Deploy from a branch`
+   - **Branch**: `main`
+   - **Folder**: `/ (root)`
+4. Save
+
+Your site URL will be:
+
+`https://<your-username>.github.io/<repo-name>/`
